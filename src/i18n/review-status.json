@@ -1,0 +1,18 @@
+{
+  "_comment": "Translation review status per locale. 'machine' = drafted by AI, not yet checked by a native speaker (the language selector shows an AI badge). Change a locale to 'reviewed' once a native speaker has proofread messages/<locale>.json.",
+  "en": "reviewed",
+  "ru": "machine",
+  "ky": "machine",
+  "zh": "machine",
+  "ko": "machine",
+  "ja": "machine",
+  "ar": "machine",
+  "fr": "machine",
+  "it": "machine",
+  "de": "machine",
+  "es": "machine",
+  "tr": "machine",
+  "hi": "machine",
+  "pt": "machine",
+  "nl": "machine"
+}

@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { locales, rtlLocales } from "@/i18n/routing";
 import { deepMerge } from "@/lib/i18n/merge";
 import { lt } from "@/lib/i18n/content";
+import { IntlMessageFormat } from "intl-messageformat";
+import reviewStatus from "@/i18n/review-status.json";
 
 const dir = join(__dirname, "..", "messages");
 const load = (l: string) => JSON.parse(readFileSync(join(dir, `${l}.json`), "utf8"));
@@ -21,8 +23,24 @@ describe("translations", () => {
   it.each(locales)("%s has no keys missing from English", (l) => {
     for (const k of flat(load(l))) expect(enKeys.has(k), `${l}: ${k}`).toBe(true);
   });
-  it("English, Russian and Kyrgyz are complete", () => {
-    for (const l of ["en", "ru", "ky"]) expect(flat(load(l)).length).toBe(enKeys.size);
+  it.each(locales)("%s is complete", (l) => {
+    const own = new Set(flat(load(l)));
+    expect([...enKeys].filter((k) => !own.has(k)), l).toEqual([]);
+  });
+  it.each(locales)("%s messages are valid ICU and format with sample values", (l) => {
+    const msgs = load(l);
+    const get = (key: string) => key.split(".").reduce<unknown>((a, k) => (a as Record<string, unknown>)?.[k], msgs);
+    for (const key of flat(msgs)) {
+      const text = String(get(key));
+      for (const count of [0, 1, 2, 5, 11, 100]) {
+        const out = new IntlMessageFormat(text, l).format({ count, name: "Aibek", hours: 3, role: "tourist", year: 2026 });
+        expect(typeof out, `${l}: ${key}`).toBe("string");
+      }
+    }
+  });
+  it("every locale has a translation review status", () => {
+    const status = reviewStatus as Record<string, string>;
+    for (const l of locales) expect(["machine", "reviewed"], l).toContain(status[l]);
   });
   it("missing keys fall back to English after merging", () => {
     const merged = deepMerge(en, load("fr"));

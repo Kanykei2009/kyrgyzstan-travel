@@ -82,7 +82,8 @@
     "admin": "Moderation",
     "changeRole": "Change role",
     "skip": "Skip to content",
-    "partialTranslation": "Partly translated: missing text is shown in English"
+    "partialTranslation": "Partly translated: missing text is shown in English",
+    "machineTranslation": "Machine translation: not yet checked by a native speaker"
   },
   "hero": {
     "title": "Discover the Beauty of Kyrgyzstan",
