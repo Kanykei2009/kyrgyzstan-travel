@@ -6,8 +6,13 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import coverage from "@/i18n/coverage.json";
+import reviewStatus from "@/i18n/review-status.json";
 
 const pct = (l: Locale) => (coverage as Record<string, number>)[l] ?? 0;
+/** True while a locale's texts are machine-drafted and not yet proofread by a native speaker (src/i18n/review-status.json). */
+const isMachine = (l: Locale) => (reviewStatus as Record<string, string>)[l] !== "reviewed";
+const anyPartial = locales.some((l) => pct(l) < 100);
+const anyMachine = locales.some(isMachine);
 
 /** Switches language while keeping the current page and query string. The choice is stored in the KT_LOCALE cookie. */
 export function LanguageSelector({ variant = "light", align = "end" }: { variant?: "light" | "dark"; align?: "start" | "end" }) {
@@ -50,7 +55,8 @@ export function LanguageSelector({ variant = "light", align = "end" }: { variant
       {open && (
         <ul role="listbox" aria-label={t("language")}
           className={cn("absolute z-[1100] mt-2 grid max-h-[70vh] w-64 grid-cols-1 overflow-auto rounded-2xl bg-white p-2 text-navy shadow-lift ring-1 ring-navy/10 sm:w-80 sm:grid-cols-2", align === "end" ? "end-0" : "start-0", variant === "dark" && "bottom-full mb-2")}>
-          <li className="col-span-full px-3 pb-1 pt-0.5 text-[11px] text-navy/50">{t("partialTranslation")} (%)</li>
+          {anyPartial && <li className="col-span-full px-3 pb-1 pt-0.5 text-[11px] text-navy/50">{t("partialTranslation")} (%)</li>}
+          {anyMachine && <li className="col-span-full px-3 pb-1 pt-0.5 text-[11px] text-navy/50">AI — {t("machineTranslation")}</li>}
           {locales.map((l) => (
             <li key={l}>
               <button type="button" role="option" aria-selected={l === locale} lang={l} onClick={() => change(l)}
@@ -58,6 +64,7 @@ export function LanguageSelector({ variant = "light", align = "end" }: { variant
                 <span>{localeNames[l]}</span>
                 <span className="flex items-center gap-1 text-xs uppercase text-navy/40">
                   {pct(l) < 100 && <span title={t("partialTranslation")} className="rounded bg-sand/60 px-1 text-[10px] normal-case text-navy/60">{pct(l)}%</span>}
+                  {isMachine(l) && <span title={t("machineTranslation")} className="rounded bg-navy/5 px-1 text-[10px] text-navy/50">AI</span>}
                   {l}{l === locale && <Check className="size-3.5 text-turquoise" />}
                 </span>
               </button>
