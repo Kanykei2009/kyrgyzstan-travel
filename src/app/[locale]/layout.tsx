@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t("title"), template: `%s · Kyrgyzstan Travel` },
     description: t("description"),
     alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])) },
-    icons: { icon: "/icons/logo.svg" },
+    icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icons/logo.svg` },
   };
 }
 

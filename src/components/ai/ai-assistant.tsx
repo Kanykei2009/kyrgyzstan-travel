@@ -36,6 +36,13 @@ const TYPES: TravelType[] = ["adventure", "nature", "family", "romantic", "cultu
 const INTERESTS = ["lakes", "mountains", "history", "yurts", "waterfalls", "ski", "hot-springs"];
 
 async function ask(messages: { role: string; content: string }[], prefs: TripPreferences | undefined, locale: string): Promise<AIResponse> {
+  // The static preview (GitHub Pages) has no server, so the demo engine runs in the browser.
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
+    const { DemoAIService } = await import("@/lib/ai/demo-engine");
+    const service = new DemoAIService();
+    const r = await service.chat(messages as never, prefs, locale);
+    return { ...r, engine: service.name, live: service.isLive } as AIResponse;
+  }
   const res = await fetch("/api/ai/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages, prefs, locale }) });
   if (!res.ok) throw new Error(String(res.status));
   return res.json();

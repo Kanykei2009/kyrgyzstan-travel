@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthShell } from "@/components/common/auth-shell";
 import { RegisterForm } from "@/components/forms/register-form";
@@ -7,10 +8,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("registerTitle") };
 }
 
-export default async function RegisterPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ role?: string }> }) {
+export default async function RegisterPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { role } = await searchParams;
   const t = await getTranslations("auth");
-  return <AuthShell title={t("registerTitle")}><RegisterForm role={role === "entrepreneur" ? "entrepreneur" : "tourist"} /></AuthShell>;
+  return <AuthShell title={t("registerTitle")}><Suspense><RegisterForm /></Suspense></AuthShell>;
 }

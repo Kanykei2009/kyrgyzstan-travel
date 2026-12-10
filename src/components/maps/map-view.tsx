@@ -53,7 +53,7 @@ export default function MapView({ items, showRegions = true, highlightRegion, fo
 
   useEffect(() => {
     if (!showRegions) return;
-    fetch("/geojson/kyrgyzstan-regions.geojson").then((r) => r.json()).then(setGeo).catch(() => setGeo(null));
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/geojson/kyrgyzstan-regions.geojson`).then((r) => r.json()).then(setGeo).catch(() => setGeo(null));
   }, [showRegions]);
 
   const focus = useMemo(() => items.find((i) => i.id === focusId)?.coords, [items, focusId]);

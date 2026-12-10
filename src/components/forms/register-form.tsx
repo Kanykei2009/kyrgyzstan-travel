@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,7 +13,9 @@ import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select } from "@/components/ui/primitives";
 import { dashboardPath } from "@/components/layout/navbar";
 
-export function RegisterForm({ role }: { role: "tourist" | "entrepreneur" }) {
+// The role comes from ?role= (read on the client, so the page can be prerendered).
+export function RegisterForm() {
+  const role: "tourist" | "entrepreneur" = useSearchParams().get("role") === "entrepreneur" ? "entrepreneur" : "tourist";
   const t = useTranslations("auth");
   const tr = useTranslations("roles");
   const locale = useLocale();

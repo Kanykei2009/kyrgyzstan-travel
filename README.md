@@ -39,6 +39,22 @@ npm run build && npm start
 
 Быстрый вход без регистрации: страница **/en/login** → кнопки «Quick demo: tourist / entrepreneur / administrator».
 
+## Онлайн-превью (GitHub Pages)
+
+Публичная статическая версия: **https://kanykei2009.github.io/kyrgyzstan-travel/** (открывает язык браузера,
+по умолчанию English). Её собирает `.github/workflows/pages.yml` при каждом push в `main`:
+`STATIC_EXPORT=1 next build` с `basePath=/kyrgyzstan-travel`. В статической версии нет сервера, поэтому
+API-маршруты и proxy убираются (`scripts/prepare-static-export.mjs`), а демо AI-гид работает прямо в браузере.
+Включение: Settings → Pages → Source: **GitHub Actions** (репозиторий должен быть публичным на бесплатном плане).
+
+Локально собрать то же самое:
+
+```bash
+cp -r . /tmp/kt-static && cd /tmp/kt-static && node scripts/prepare-static-export.mjs
+STATIC_EXPORT=1 NEXT_PUBLIC_STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/kyrgyzstan-travel npx next build
+NEXT_PUBLIC_BASE_PATH=/kyrgyzstan-travel node scripts/finish-static-export.mjs   # результат в ./out
+```
+
 ## Что реализовано
 
 - **Главная**: hero, интерактивная карта, 7 регионов, популярные места, сезоны, подбор поездки, сравнение цен,
