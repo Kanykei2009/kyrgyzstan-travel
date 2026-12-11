@@ -303,7 +303,11 @@
       "avg_check": "addition moyenne",
       "per_tour": "par circuit",
       "per_day": "par jour"
-    }
+    },
+    "userListing": "Ajouté par un entrepreneur",
+    "noReviewsYet": "Pas encore d'avis",
+    "listingMissing": "Cette fiche n'est pas disponible. En MODE DÉMO, les établissements ajoutés dans l'espace entrepreneur ne sont enregistrés que dans le navigateur où ils ont été créés et s'affichent après validation par un modérateur.",
+    "userListingHint": "Cet établissement a été ajouté depuis l'espace entrepreneur et validé par un modérateur. MODE DÉMO : enregistré uniquement dans ce navigateur."
   },
   "price": {
     "demo": "Information de démonstration",
@@ -561,7 +565,13 @@
     "queue": "File d'attente",
     "processed": "Traités",
     "empty": "La file d'attente est vide.",
-    "submittedBy": "Soumis par {name}"
+    "submittedBy": "Soumis par {name}",
+    "priceQueue": "Vérification des prix",
+    "priceQueueHint": "Fiches validées dont les prix ont expiré (plus de 90 jours) ou ont été modifiés et attendent une confirmation. Ne confirmez qu'après avoir vérifié les prix auprès du propriétaire.",
+    "confirmAsModerator": "Confirmer les prix en tant que modérateur",
+    "pricesConfirmed": "Prix confirmés par le modérateur",
+    "history": "Historique de modération ({count})",
+    "resubmitted": "renvoyé après modifications"
   },
   "planner": {
     "title": "Planificateur de voyage",

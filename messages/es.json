@@ -303,7 +303,11 @@
       "avg_check": "ticket medio",
       "per_tour": "por tour",
       "per_day": "por día"
-    }
+    },
+    "userListing": "Añadido por un emprendedor",
+    "noReviewsYet": "Aún no hay reseñas",
+    "listingMissing": "Esta ficha no está disponible. En MODO DEMO, los negocios añadidos en el panel de emprendedor solo se guardan en el navegador donde se crearon y se muestran tras la aprobación de un moderador.",
+    "userListingHint": "Este negocio se añadió desde el panel de emprendedor y fue aprobado por un moderador. MODO DEMO: solo se guarda en este navegador."
   },
   "price": {
     "demo": "Información de demostración",
@@ -561,7 +565,13 @@
     "queue": "Cola",
     "processed": "Procesados",
     "empty": "La cola está vacía.",
-    "submittedBy": "Enviado por {name}"
+    "submittedBy": "Enviado por {name}",
+    "priceQueue": "Verificación de precios",
+    "priceQueueHint": "Fichas aprobadas con precios vencidos (más de 90 días) o precios modificados pendientes de confirmación. Confirma solo después de verificar los precios con el propietario.",
+    "confirmAsModerator": "Confirmar precios como moderador",
+    "pricesConfirmed": "Precios confirmados por el moderador",
+    "history": "Historial de moderación ({count})",
+    "resubmitted": "reenviado tras cambios"
   },
   "planner": {
     "title": "Planificador de viajes",

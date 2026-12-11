@@ -303,7 +303,11 @@
       "avg_check": "average check",
       "per_tour": "per tour",
       "per_day": "per day"
-    }
+    },
+    "userListing": "Added by an entrepreneur",
+    "noReviewsYet": "No reviews yet",
+    "listingMissing": "This listing is not available. In DEMO MODE, organisations added in the entrepreneur cabinet are stored only in the browser where they were created, and they are shown after a moderator approves them.",
+    "userListingHint": "This organisation was added through the entrepreneur cabinet and approved by a moderator. DEMO MODE: it is stored only in this browser."
   },
   "price": {
     "demo": "Demo information",
@@ -561,7 +565,13 @@
     "queue": "Queue",
     "processed": "Processed",
     "empty": "The queue is empty.",
-    "submittedBy": "Submitted by {name}"
+    "submittedBy": "Submitted by {name}",
+    "priceQueue": "Price checks",
+    "priceQueueHint": "Approved listings with expired prices (more than 90 days) or edited prices that wait for confirmation. Confirm only after you have checked the prices with the owner.",
+    "confirmAsModerator": "Confirm prices as moderator",
+    "pricesConfirmed": "Prices confirmed by the moderator",
+    "history": "Moderation history ({count})",
+    "resubmitted": "resubmitted after edits"
   },
   "planner": {
     "title": "Trip planner",

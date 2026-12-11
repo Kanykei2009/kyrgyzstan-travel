@@ -303,7 +303,11 @@
       "avg_check": "ortalama hesap",
       "per_tour": "tur başı",
       "per_day": "günlük"
-    }
+    },
+    "userListing": "Bir işletmeci ekledi",
+    "noReviewsYet": "Henüz yorum yok",
+    "listingMissing": "Bu kayıt kullanılamıyor. DEMO MODU'nda işletmeci panelinden eklenen işletmeler yalnızca oluşturuldukları tarayıcıda saklanır ve bir moderatör onayladıktan sonra gösterilir.",
+    "userListingHint": "Bu işletme işletmeci paneli üzerinden eklendi ve bir moderatör tarafından onaylandı. DEMO MODU: yalnızca bu tarayıcıda saklanır."
   },
   "price": {
     "demo": "Demo bilgi",
@@ -561,7 +565,13 @@
     "queue": "Kuyruk",
     "processed": "İşlenenler",
     "empty": "Kuyruk boş.",
-    "submittedBy": "Gönderen: {name}"
+    "submittedBy": "Gönderen: {name}",
+    "priceQueue": "Fiyat kontrolü",
+    "priceQueueHint": "Fiyatlarının süresi dolmuş (90 günden fazla) ya da fiyatları değiştirilip onay bekleyen onaylı işletmeler. Fiyatları işletme sahibiyle doğruladıktan sonra onaylayın.",
+    "confirmAsModerator": "Fiyatları moderatör olarak onayla",
+    "pricesConfirmed": "Fiyatlar moderatör tarafından onaylandı",
+    "history": "Moderasyon geçmişi ({count})",
+    "resubmitted": "düzenlemeden sonra yeniden gönderildi"
   },
   "planner": {
     "title": "Seyahat planlayıcı",

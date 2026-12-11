@@ -303,7 +303,11 @@
       "avg_check": "人均消费",
       "per_tour": "每团",
       "per_day": "每天"
-    }
+    },
+    "userListing": "由商家添加",
+    "noReviewsYet": "暂无评价",
+    "listingMissing": "该商家不可用。在演示模式下，商家后台添加的机构仅保存在创建它们的浏览器中，并在审核员批准后显示。",
+    "userListingHint": "该机构通过商家后台添加并已由审核员批准。演示模式：仅保存在此浏览器中。"
   },
   "price": {
     "demo": "演示信息",
@@ -561,7 +565,13 @@
     "queue": "待处理",
     "processed": "已处理",
     "empty": "队列为空。",
-    "submittedBy": "提交人：{name}"
+    "submittedBy": "提交人：{name}",
+    "priceQueue": "价格核查",
+    "priceQueueHint": "已批准但价格已过期（超过 90 天）或价格已修改、等待确认的机构。请在与业主核实价格后再确认。",
+    "confirmAsModerator": "以审核员身份确认价格",
+    "pricesConfirmed": "价格已由审核员确认",
+    "history": "审核记录（{count}）",
+    "resubmitted": "修改后重新提交"
   },
   "planner": {
     "title": "行程规划",

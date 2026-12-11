@@ -303,7 +303,11 @@
       "avg_check": "平均予算",
       "per_tour": "1ツアー",
       "per_day": "1日"
-    }
+    },
+    "userListing": "事業者が登録",
+    "noReviewsYet": "まだレビューはありません",
+    "listingMissing": "この掲載は表示できません。デモモードでは、事業者ダッシュボードで追加された施設は作成したブラウザーにのみ保存され、モデレーターの承認後に表示されます。",
+    "userListingHint": "この施設は事業者ダッシュボードから追加され、モデレーターが承認しました。デモモード：このブラウザーにのみ保存されます。"
   },
   "price": {
     "demo": "デモ情報",
@@ -561,7 +565,13 @@
     "queue": "審査待ち一覧",
     "processed": "処理済み",
     "empty": "審査待ちはありません。",
-    "submittedBy": "申請者：{name}"
+    "submittedBy": "申請者：{name}",
+    "priceQueue": "料金の確認",
+    "priceQueueHint": "料金の有効期限が切れた（90日超）、または料金が変更され確認待ちの承認済み施設です。オーナーに料金を確認してから承認してください。",
+    "confirmAsModerator": "モデレーターとして料金を確認",
+    "pricesConfirmed": "モデレーターが料金を確認しました",
+    "history": "審査履歴（{count}）",
+    "resubmitted": "修正後に再申請"
   },
   "planner": {
     "title": "旅行プランナー",

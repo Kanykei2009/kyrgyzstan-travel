@@ -303,7 +303,11 @@
       "avg_check": "gemiddelde rekening",
       "per_tour": "per tour",
       "per_day": "per dag"
-    }
+    },
+    "userListing": "Toegevoegd door een ondernemer",
+    "noReviewsYet": "Nog geen beoordelingen",
+    "listingMissing": "Deze vermelding is niet beschikbaar. In DEMOMODUS worden bedrijven uit het ondernemersdashboard alleen opgeslagen in de browser waarin ze zijn gemaakt, en ze worden getoond nadat een moderator ze heeft goedgekeurd.",
+    "userListingHint": "Dit bedrijf is toegevoegd via het ondernemersdashboard en goedgekeurd door een moderator. DEMOMODUS: alleen in deze browser opgeslagen."
   },
   "price": {
     "demo": "Demo-informatie",
@@ -561,7 +565,13 @@
     "queue": "Wachtrij",
     "processed": "Afgehandeld",
     "empty": "De wachtrij is leeg.",
-    "submittedBy": "Ingediend door {name}"
+    "submittedBy": "Ingediend door {name}",
+    "priceQueue": "Prijscontrole",
+    "priceQueueHint": "Goedgekeurde vermeldingen met verlopen prijzen (meer dan 90 dagen) of gewijzigde prijzen die op bevestiging wachten. Bevestig pas nadat je de prijzen met de eigenaar hebt gecontroleerd.",
+    "confirmAsModerator": "Prijzen bevestigen als moderator",
+    "pricesConfirmed": "Prijzen bevestigd door de moderator",
+    "history": "Moderatiegeschiedenis ({count})",
+    "resubmitted": "opnieuw ingediend na wijzigingen"
   },
   "planner": {
     "title": "Reisplanner",

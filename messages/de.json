@@ -303,7 +303,11 @@
       "avg_check": "Durchschnittsrechnung",
       "per_tour": "pro Tour",
       "per_day": "pro Tag"
-    }
+    },
+    "userListing": "Von Unternehmer:in hinzugefügt",
+    "noReviewsYet": "Noch keine Bewertungen",
+    "listingMissing": "Dieser Eintrag ist nicht verfügbar. Im DEMO-MODUS werden Betriebe aus dem Unternehmerbereich nur in dem Browser gespeichert, in dem sie erstellt wurden, und erst nach Freigabe durch die Moderation angezeigt.",
+    "userListingHint": "Dieser Betrieb wurde über den Unternehmerbereich hinzugefügt und von der Moderation freigegeben. DEMO-MODUS: nur in diesem Browser gespeichert."
   },
   "price": {
     "demo": "Demo-Information",
@@ -561,7 +565,13 @@
     "queue": "Warteschlange",
     "processed": "Bearbeitet",
     "empty": "Die Warteschlange ist leer.",
-    "submittedBy": "Eingereicht von {name}"
+    "submittedBy": "Eingereicht von {name}",
+    "priceQueue": "Preisprüfung",
+    "priceQueueHint": "Freigegebene Einträge mit abgelaufenen Preisen (über 90 Tage) oder geänderten Preisen, die auf Bestätigung warten. Bestätige erst, nachdem du die Preise mit dem Inhaber geprüft hast.",
+    "confirmAsModerator": "Preise als Moderator bestätigen",
+    "pricesConfirmed": "Preise von der Moderation bestätigt",
+    "history": "Moderationsverlauf ({count})",
+    "resubmitted": "nach Änderungen erneut eingereicht"
   },
   "planner": {
     "title": "Reiseplaner",

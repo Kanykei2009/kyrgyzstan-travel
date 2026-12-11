@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, X, PencilLine, Inbox, CheckCheck } from "lucide-react";
+import { Check, X, PencilLine, Inbox, CheckCheck, Tags, BadgeCheck } from "lucide-react";
+import { getPriceStatus } from "@/lib/prices/verification";
+import { PriceStatusBadge } from "@/components/common/badges";
+import { ModerationHistory } from "./moderation-history";
 import { useApp, type ModerationStatus } from "@/store/app-store";
 import { regions } from "@/data/regions";
 import { ltx } from "@/lib/i18n/content";
@@ -22,17 +25,36 @@ function Inner() {
   const locale = useLocale();
   const owned = useApp((s) => s.owned);
   const moderate = useApp((s) => s.moderate);
+  const confirmPrices = useApp((s) => s.confirmPrices);
   const push = useToast((s) => s.push);
   const [tab, setTab] = useState("queue");
   const [notes, setNotes] = useState<Record<string, string>>({});
   const queue = owned.filter((b) => b.status === "pending");
   const done = owned.filter((b) => b.status !== "pending");
-  const list = tab === "queue" ? queue : done;
+  // Approved listings whose prices are expired (>90 days) or were edited and still wait for confirmation.
+  const priceQueue = owned.filter((b) => b.status === "approved" && b.prices.some((p) => ["needs_verification", "pending_confirmation"].includes(getPriceStatus(p))));
+  const list = tab === "queue" ? queue : tab === "processed" ? done : [];
   const act = (id: string, status: ModerationStatus) => { moderate(id, status, notes[id]?.trim() || undefined); push(`${t(`entrepreneur.status.${status}`)}`); };
   return (
     <DashboardShell title={ta("title")} active={tab} onTab={setTab} header={<p className="text-navy/60">{ta("subtitle")}</p>}
-      tabs={[{ id: "queue", label: ta("queue"), icon: Inbox, badge: queue.length }, { id: "processed", label: ta("processed"), icon: CheckCheck }]}>
-      {list.length === 0 && <Card className="p-8 text-center text-navy/60">{ta("empty")}</Card>}
+      tabs={[{ id: "queue", label: ta("queue"), icon: Inbox, badge: queue.length }, { id: "processed", label: ta("processed"), icon: CheckCheck }, { id: "prices", label: ta("priceQueue"), icon: Tags, badge: priceQueue.length }]}>
+      {tab === "prices" && (
+        <div className="space-y-4">
+          <p className="text-sm text-navy/60">{ta("priceQueueHint")}</p>
+          {priceQueue.length === 0 && <Card className="p-8 text-center text-navy/60">{ta("empty")}</Card>}
+          {priceQueue.map((b) => (
+            <Card key={b.id} className="p-5">
+              <p className="text-lg font-extrabold">{b.name}</p>
+              <p className="text-sm text-navy/60">{ta("submittedBy", { name: b.ownerName })}</p>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {b.prices.map((p) => <li key={p.id} className="flex flex-wrap items-center justify-between gap-2"><span>{ltx(p.label, locale)}: <strong>{formatKGS(p.amount, locale)}</strong> · {t("business.lastPriceCheck")}: {p.lastVerifiedAt?.slice(0, 10) ?? t("price.never")}</span><PriceStatusBadge price={p} /></li>)}
+              </ul>
+              <Button className="mt-4" onClick={() => { confirmPrices(b.id); push(ta("pricesConfirmed")); }}><BadgeCheck />{ta("confirmAsModerator")}</Button>
+            </Card>
+          ))}
+        </div>
+      )}
+      {tab !== "prices" && list.length === 0 && <Card className="p-8 text-center text-navy/60">{ta("empty")}</Card>}
       <div className="space-y-4">
         {list.map((b) => (
           <Card key={b.id} className="p-5">
@@ -60,6 +82,7 @@ function Inner() {
             )}
             {b.ownerId === "demo-other" && <Badge tone="demo" className="mt-3">{t("common.demo")}</Badge>}
             {b.moderationNote && <p className="mt-3 rounded-xl bg-mist p-2.5 text-sm"><strong>{t("entrepreneur.moderatorNote")}:</strong> {b.moderationNote}</p>}
+            <ModerationHistory log={b.moderationLog} />
             {tab === "queue" && (
               <div className="mt-4 space-y-3 border-t border-navy/10 pt-4">
                 <Textarea aria-label={ta("note")} placeholder={ta("note")} value={notes[b.id] ?? ""} onChange={(e) => setNotes({ ...notes, [b.id]: e.target.value })} className="min-h-16" />

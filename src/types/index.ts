@@ -82,6 +82,10 @@ export interface Business {
   nearDestinations: string[];
   photo: PhotoRef;
   isDemo: true;
+  /** "user" = added in the entrepreneur cabinet (DEMO MODE, this browser only) and approved by a moderator. */
+  source?: "seed" | "user";
+  /** Photo uploaded by the owner (data URL in DEMO MODE, Supabase Storage URL later). */
+  customPhoto?: string;
 }
 
 export interface Review {

@@ -9,6 +9,8 @@ import { regions } from "@/data/regions";
 import { destinations } from "@/data/destinations";
 import { ltx } from "@/lib/i18n/content";
 import { filterBusinesses, type BusinessSort } from "@/lib/filters/business";
+import { useApp } from "@/store/app-store";
+import { publicListings } from "@/lib/business/public-listings";
 import { Chip, Input, Label, Select } from "@/components/ui/primitives";
 import { BusinessCard } from "@/components/cards/business-card";
 import { PriceStatusBadge } from "@/components/common/badges";
@@ -18,7 +20,9 @@ export function BusinessCatalog({ types }: { types: BusinessType[] }) {
   const t = useTranslations();
   const locale = useLocale();
   const sp = useSearchParams();
-  const scoped = useMemo(() => businesses.filter((b) => types.includes(b.type)), [types]);
+  const owned = useApp((s) => s.owned);
+  // Seed demo businesses + organisations added in the entrepreneur cabinet and approved by a moderator.
+  const scoped = useMemo(() => [...businesses, ...publicListings(owned)].filter((b) => types.includes(b.type)), [types, owned]);
   const [region, setRegion] = useState<RegionSlug | "">((sp.get("region") as RegionSlug) ?? "");
   const [city, setCity] = useState("");
   const [minPrice, setMin] = useState("");

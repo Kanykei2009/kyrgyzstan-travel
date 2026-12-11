@@ -16,6 +16,7 @@ export interface Trip { id: string; name: string; startDate?: string; notes: str
 export interface MyReview { id: string; targetId: string; rating: 1 | 2 | 3 | 4 | 5; text: string; date: string; }
 export interface Activity { id: string; type: string; label: string; at: string; }
 export type ModerationStatus = "pending" | "approved" | "rejected" | "needs_changes";
+export interface ModerationLogEntry { id: string; at: string; status: ModerationStatus; by: string; note?: string; }
 export interface PriceHistoryEntry { id: string; priceId: string; at: string; action: "created" | "changed" | "confirmed"; amount: number; by: string; note?: string; }
 export interface OwnedBusiness {
   id: string; ownerId: string; ownerName: string;
@@ -23,12 +24,14 @@ export interface OwnedBusiness {
   lat?: number; lng?: number; phone: string; email: string; website: string; social: string; hours: string;
   priceMin: number; priceMax: number; services: string[]; seasons: Season[]; photos: string[];
   status: ModerationStatus; moderationNote?: string; submittedAt: string; updatedAt: string;
+  /** Mirrors the `moderation_requests` table: every status change with who made it. Optional for data saved before v2. */
+  moderationLog?: ModerationLogEntry[];
   prices: Price[]; priceHistory: PriceHistoryEntry[];
   views: number[]; // last 7 days, demo statistics
   reviewReplies: Record<string, string>;
 }
 
-export type NewBusinessInput = Omit<OwnedBusiness, "id" | "ownerId" | "ownerName" | "status" | "submittedAt" | "updatedAt" | "prices" | "priceHistory" | "views" | "reviewReplies" | "moderationNote">;
+export type NewBusinessInput = Omit<OwnedBusiness, "id" | "ownerId" | "ownerName" | "status" | "submittedAt" | "updatedAt" | "prices" | "priceHistory" | "views" | "reviewReplies" | "moderationNote" | "moderationLog">;
 
 interface State {
   user: DemoUser | null;
@@ -61,6 +64,16 @@ interface State {
 }
 
 const now = () => new Date().toISOString();
+
+/**
+ * Same rules as the Supabase RLS policies (supabase/migrations/0001_init.sql):
+ * an owner manages only their own listings, administrators may act on any listing,
+ * tourists and guests may change nothing.
+ */
+export function canManageBusiness(user: DemoUser | null, biz: Pick<OwnedBusiness, "ownerId">) {
+  if (!user) return false;
+  return user.role === "admin" || (user.role === "entrepreneur" && biz.ownerId === user.id);
+}
 
 function seedPrice(bizId: string, i: number, label: string, amount: number, daysAgo: number, priceType: Price["priceType"]): Price {
   const verifiedAt = addDays(now(), -daysAgo);
@@ -141,28 +154,44 @@ export const useApp = create<State>()(
       addReview: (r) => { set({ myReviews: [{ ...r, id: uid("rev"), date: now() }, ...get().myReviews] }); get().log("review", `Reviewed ${r.targetId}`); },
       log: (type, label) => set({ activity: [{ id: uid("act"), type, label, at: now() }, ...get().activity].slice(0, 100) }),
       submitBusiness: (b) => {
-        const u = get().user!;
+        const u = get().user;
+        if (!u || u.role !== "entrepreneur") throw new Error("Only entrepreneurs can submit a business");
         const id = `own_${uid("biz")}`;
         const ptype: Price["priceType"] = ["restaurant", "cafe"].includes(b.type) ? "avg_check" : ["tour-company", "excursion"].includes(b.type) ? "per_tour" : "per_night";
-        const prices: Price[] = [b.priceMin, b.priceMax].map((amount, i) => ({ id: `${id}-p${i}`, label: { en: i ? "Maximum price" : "Minimum price" }, amount, currency: "KGS", priceType: ptype, lastVerifiedAt: null, nextVerificationAt: null, verificationStatus: "pending_confirmation", verifiedBy: null }));
-        const biz: OwnedBusiness = { ...b, id, ownerId: u.id, ownerName: u.name, status: "pending", submittedAt: now(), updatedAt: now(), prices, priceHistory: prices.map((p) => ({ id: uid("h"), priceId: p.id, at: now(), action: "created" as const, amount: p.amount, by: u.name })), views: [0, 0, 0, 0, 0, 0, 0], reviewReplies: {} };
+        const prices: Price[] = [b.priceMin, b.priceMax].map((amount, i) => ({ id: `${id}-p${i}`, label: i ? { en: "Maximum price", ru: "Максимальная цена" } : { en: "Minimum price", ru: "Минимальная цена" }, amount, currency: "KGS", priceType: ptype, lastVerifiedAt: null, nextVerificationAt: null, verificationStatus: "pending_confirmation", verifiedBy: null }));
+        const biz: OwnedBusiness = { ...b, id, ownerId: u.id, ownerName: u.name, status: "pending", submittedAt: now(), updatedAt: now(), prices, priceHistory: prices.map((p) => ({ id: uid("h"), priceId: p.id, at: now(), action: "created" as const, amount: p.amount, by: u.name })), views: [0, 0, 0, 0, 0, 0, 0], reviewReplies: {}, moderationLog: [{ id: uid("m"), at: now(), status: "pending", by: u.name }] };
         set({ owned: [biz, ...get().owned] });
         get().log("business", `Submitted “${b.name}” for moderation`);
         return id;
       },
-      updateBusiness: (id, patch) => set({ owned: get().owned.map((b) => (b.id === id ? { ...b, ...patch, updatedAt: now() } : b)) }),
-      moderate: (id, status, note) => { set({ owned: get().owned.map((b) => (b.id === id ? { ...b, status, moderationNote: note, updatedAt: now() } : b)) }); get().log("moderation", `${status} → ${id}`); },
+      updateBusiness: (id, patch) => {
+        const u = get().user;
+        set({ owned: get().owned.map((b) => {
+          if (b.id !== id || !canManageBusiness(u, b)) return b;
+          // A listing that was rejected or sent back for changes goes back to the moderation queue after an edit.
+          const resubmit = u?.role !== "admin" && (b.status === "needs_changes" || b.status === "rejected");
+          return resubmit
+            ? { ...b, ...patch, updatedAt: now(), status: "pending" as const, moderationLog: [{ id: uid("m"), at: now(), status: "pending" as const, by: u!.name, note: "resubmitted" }, ...(b.moderationLog ?? [])] }
+            : { ...b, ...patch, updatedAt: now() };
+        }) });
+      },
+      moderate: (id, status, note) => {
+        const u = get().user;
+        if (u?.role !== "admin") return; // moderation is for administrators only
+        set({ owned: get().owned.map((b) => (b.id === id ? { ...b, status, moderationNote: note, updatedAt: now(), moderationLog: [{ id: uid("m"), at: now(), status, by: u.name, note }, ...(b.moderationLog ?? [])] } : b)) });
+        get().log("moderation", `${status} → ${id}`);
+      },
       changePrice: (bizId, priceId, amount) => {
         const u = get().user;
-        set({ owned: get().owned.map((b) => b.id !== bizId ? b : { ...b, updatedAt: now(), prices: b.prices.map((p) => (p.id === priceId ? changePriceAmount(p, amount) : p)), priceHistory: [{ id: uid("h"), priceId, at: now(), action: "changed" as const, amount, by: u?.name ?? "?" }, ...b.priceHistory] }) });
+        set({ owned: get().owned.map((b) => b.id !== bizId || !canManageBusiness(u, b) ? b : { ...b, updatedAt: now(), prices: b.prices.map((p) => (p.id === priceId ? changePriceAmount(p, amount) : p)), priceHistory: [{ id: uid("h"), priceId, at: now(), action: "changed" as const, amount, by: u?.name ?? "?" }, ...b.priceHistory] }) });
       },
       confirmPrices: (bizId, verifiedAt) => {
         const u = get().user;
         const by = u?.role === "admin" ? "moderator" : "owner";
-        set({ owned: get().owned.map((b) => b.id !== bizId ? b : { ...b, updatedAt: now(), prices: b.prices.map((p) => confirmPrice(p, by, new Date(), verifiedAt)), priceHistory: [...b.prices.map((p) => ({ id: uid("h"), priceId: p.id, at: now(), action: "confirmed" as const, amount: p.amount, by: u?.name ?? "?", note: verifiedAt ? `checked on ${verifiedAt.slice(0, 10)}` : undefined })), ...b.priceHistory] }) });
+        set({ owned: get().owned.map((b) => b.id !== bizId || !canManageBusiness(u, b) ? b : { ...b, updatedAt: now(), prices: b.prices.map((p) => confirmPrice(p, by, new Date(), verifiedAt)), priceHistory: [...b.prices.map((p) => ({ id: uid("h"), priceId: p.id, at: now(), action: "confirmed" as const, amount: p.amount, by: u?.name ?? "?", note: [by === "moderator" ? "moderator" : "", verifiedAt ? `checked on ${verifiedAt.slice(0, 10)}` : ""].filter(Boolean).join(", ") || undefined })), ...b.priceHistory] }) });
         get().log("prices", `Confirmed prices for ${bizId}`);
       },
-      replyToReview: (bizId, reviewId, text) => set({ owned: get().owned.map((b) => (b.id === bizId ? { ...b, reviewReplies: { ...b.reviewReplies, [reviewId]: text } } : b)) }),
+      replyToReview: (bizId, reviewId, text) => set({ owned: get().owned.map((b) => (b.id === bizId && canManageBusiness(get().user, b) ? { ...b, reviewReplies: { ...b.reviewReplies, [reviewId]: text } } : b)) }),
       resetDemo: () => set({ ...initial, owned: seedQueue() }),
     }),
     { name: "kt-demo-v1", storage: createJSONStorage(() => localStorage), version: 1 },

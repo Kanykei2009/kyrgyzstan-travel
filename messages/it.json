@@ -303,7 +303,11 @@
       "avg_check": "conto medio",
       "per_tour": "a tour",
       "per_day": "al giorno"
-    }
+    },
+    "userListing": "Aggiunto da un imprenditore",
+    "noReviewsYet": "Ancora nessuna recensione",
+    "listingMissing": "Questa scheda non è disponibile. In MODALITÀ DEMO le attività aggiunte nell'area imprenditore sono salvate solo nel browser in cui sono state create e vengono mostrate dopo l'approvazione di un moderatore.",
+    "userListingHint": "Questa attività è stata aggiunta dall'area imprenditore e approvata da un moderatore. MODALITÀ DEMO: salvata solo in questo browser."
   },
   "price": {
     "demo": "Informazione dimostrativa",
@@ -561,7 +565,13 @@
     "queue": "Coda",
     "processed": "Elaborati",
     "empty": "La coda è vuota.",
-    "submittedBy": "Inviato da {name}"
+    "submittedBy": "Inviato da {name}",
+    "priceQueue": "Verifica prezzi",
+    "priceQueueHint": "Schede approvate con prezzi scaduti (oltre 90 giorni) o prezzi modificati in attesa di conferma. Conferma solo dopo aver verificato i prezzi con il proprietario.",
+    "confirmAsModerator": "Conferma prezzi come moderatore",
+    "pricesConfirmed": "Prezzi confermati dal moderatore",
+    "history": "Cronologia moderazione ({count})",
+    "resubmitted": "reinviato dopo le modifiche"
   },
   "planner": {
     "title": "Pianificatore di viaggio",

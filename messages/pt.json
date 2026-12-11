@@ -303,7 +303,11 @@
       "avg_check": "conta média",
       "per_tour": "por passeio",
       "per_day": "por dia"
-    }
+    },
+    "userListing": "Adicionado por um empreendedor",
+    "noReviewsYet": "Ainda sem avaliações",
+    "listingMissing": "Este cadastro não está disponível. No MODO DEMO, os estabelecimentos adicionados no painel do empreendedor ficam salvos apenas no navegador onde foram criados e aparecem após a aprovação de um moderador.",
+    "userListingHint": "Este estabelecimento foi adicionado pelo painel do empreendedor e aprovado por um moderador. MODO DEMO: salvo apenas neste navegador."
   },
   "price": {
     "demo": "Informação de demonstração",
@@ -561,7 +565,13 @@
     "queue": "Fila",
     "processed": "Processados",
     "empty": "A fila está vazia.",
-    "submittedBy": "Enviado por {name}"
+    "submittedBy": "Enviado por {name}",
+    "priceQueue": "Verificação de preços",
+    "priceQueueHint": "Cadastros aprovados com preços vencidos (mais de 90 dias) ou preços alterados aguardando confirmação. Confirme somente depois de checar os preços com o proprietário.",
+    "confirmAsModerator": "Confirmar preços como moderador",
+    "pricesConfirmed": "Preços confirmados pelo moderador",
+    "history": "Histórico de moderação ({count})",
+    "resubmitted": "reenviado após alterações"
   },
   "planner": {
     "title": "Planejador de viagens",

@@ -303,7 +303,11 @@
       "avg_check": "평균 객단가",
       "per_tour": "투어당",
       "per_day": "1일"
-    }
+    },
+    "userListing": "사업자가 등록함",
+    "noReviewsYet": "아직 리뷰가 없습니다",
+    "listingMissing": "이 업체를 표시할 수 없습니다. 데모 모드에서는 사업자 대시보드에서 추가한 업체가 생성한 브라우저에만 저장되며, 관리자가 승인한 후에 표시됩니다.",
+    "userListingHint": "이 업체는 사업자 대시보드를 통해 추가되었고 관리자가 승인했습니다. 데모 모드: 이 브라우저에만 저장됩니다."
   },
   "price": {
     "demo": "데모 정보",
@@ -561,7 +565,13 @@
     "queue": "대기열",
     "processed": "처리됨",
     "empty": "대기열이 비어 있습니다.",
-    "submittedBy": "제출자: {name}"
+    "submittedBy": "제출자: {name}",
+    "priceQueue": "가격 확인",
+    "priceQueueHint": "가격이 만료되었거나(90일 초과) 가격이 수정되어 확인을 기다리는 승인된 업체입니다. 업주와 가격을 확인한 후에만 승인하세요.",
+    "confirmAsModerator": "관리자로 가격 확인",
+    "pricesConfirmed": "관리자가 가격을 확인했습니다",
+    "history": "검토 기록 ({count})",
+    "resubmitted": "수정 후 재제출됨"
   },
   "planner": {
     "title": "여행 플래너",
