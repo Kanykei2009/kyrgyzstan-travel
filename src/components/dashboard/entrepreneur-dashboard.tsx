@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { PriceStatusBadge } from "@/components/common/badges";
 import { LanguageSelector } from "@/components/layout/language-selector";
 import type { ModerationStatus } from "@/store/app-store";
+import { ModerationHistory } from "./moderation-history";
 
 const statusTone: Record<ModerationStatus, "warn" | "ok" | "danger" | "info"> = { pending: "warn", approved: "ok", rejected: "danger", needs_changes: "info" };
 
@@ -105,7 +106,7 @@ function Overview({ mine, notes, go }: { mine: OwnedBusiness[]; notes: number; g
         </Card>
       ) : <Card className="flex items-center gap-3 p-5"><CheckCircle2 className="size-6 text-emerald-500" />{t("allGood")}</Card>}
       <div className="grid gap-4 sm:grid-cols-3">
-        {[[mine.length, t("listings")], [views, t("totalViews")], ["4.0", t("avgRating")]].map(([n, l]) => <Card key={String(l)} className="p-5"><p className="text-sm text-navy/55">{l}</p><p className="text-3xl font-extrabold">{n}</p></Card>)}
+        {[[mine.length, t("listings")], [views, t("totalViews")], [(DEMO_REVIEWS.reduce((a, r) => a + r.rating, 0) / DEMO_REVIEWS.length).toFixed(1), t("avgRating")]].map(([n, l]) => <Card key={String(l)} className="p-5"><p className="text-sm text-navy/55">{l}</p><p className="text-3xl font-extrabold">{n}</p></Card>)}
       </div>
       <Businesses mine={mine} onOpen={() => go("listings")} />
       <p className="text-xs text-navy/50">{t("statsDemo")}</p>
@@ -129,6 +130,7 @@ function Businesses({ mine, onOpen }: { mine: OwnedBusiness[]; onOpen: (id: stri
             <p className="font-extrabold">{b.name}</p>
             <p className="text-sm text-navy/60">{t(`business.types.${b.type}`)} · {b.city}, {ltx(regions.find((r) => r.slug === b.region)!.name, locale)}</p>
             {b.moderationNote && <p className="mt-1 text-xs text-navy/70"><strong>{t("entrepreneur.moderatorNote")}:</strong> {b.moderationNote}</p>}
+            <ModerationHistory log={b.moderationLog} />
           </div>
           <div className="flex flex-wrap items-center gap-2"><ModerationBadge status={b.status} />{b.prices.length > 0 && <PriceStatusBadge status={aggregateStatus(b.prices)} />}</div>
           <Button variant="outline" size="sm" onClick={() => onOpen(b.id)}>{t("common.edit")}</Button>

@@ -6,6 +6,8 @@ import { Search, Layers, List, X, Info } from "lucide-react";
 import type { MapCategory, RegionSlug } from "@/types";
 import { KgMap } from "./map";
 import { buildMapItems } from "@/lib/maps/items";
+import { useApp } from "@/store/app-store";
+import { publicListings } from "@/lib/business/public-listings";
 import { categoryColors, mapCategories, KG_BOUNDS } from "@/lib/maps/config";
 import { regions } from "@/data/regions";
 import { ltx } from "@/lib/i18n/content";
@@ -18,7 +20,8 @@ export function MapExplorer() {
   const tc = useTranslations("common");
   const locale = useLocale();
   const sp = useSearchParams();
-  const all = useMemo(() => buildMapItems(locale), [locale]);
+  const owned = useApp((s) => s.owned);
+  const all = useMemo(() => buildMapItems(locale, undefined, publicListings(owned)), [locale, owned]);
   const initialFocus = sp.get("focus") ?? undefined;
   const [q, setQ] = useState("");
   const [cats, setCats] = useState<MapCategory[]>(mapCategories);

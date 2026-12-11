@@ -82,6 +82,29 @@ await p.getByRole("checkbox").check(); await p.getByRole("button", { name: "По
 ok("Подтверждение цен → «Недавно проверено»", (await p.getByText("Недавно проверено").count()) >= 2);
 await p.goto(B + "/ru/entrepreneur-dashboard#add", { waitUntil: "networkidle" });
 ok("Форма добавления организации открыта", await p.locator("form").first().isVisible());
+// 7b. submit → admin approves → appears in the public catalog and on its own page
+await p.locator("#bf-name").fill("E2E Тестовый отель");
+await p.locator("#bf-type").selectOption("hotel");
+await p.locator("#bf-region").selectOption("naryn");
+await p.locator("#bf-description").fill("Тестовая организация, созданная автоматическим сценарием.");
+await p.locator("#bf-city").fill("Нарын"); await p.locator("#bf-address").fill("Демо-адрес для теста");
+await p.locator("#bf-lat").fill("41.43"); await p.locator("#bf-lng").fill("76");
+await p.locator("#bf-priceMin").fill("2000"); await p.locator("#bf-priceMax").fill("4000");
+await p.getByRole("button", { name: "Отправить на модерацию" }).click(); await p.waitForTimeout(600);
+ok("Новая организация → «На модерации»", (await p.getByText("E2E Тестовый отель").count()) > 0);
+await p.goto(B + "/ru/hotels", { waitUntil: "networkidle" });
+ok("До одобрения организации нет в каталоге", (await p.getByText("E2E Тестовый отель").count()) === 0);
+await p.goto(B + "/ru/login", { waitUntil: "networkidle" });
+await p.getByRole("button", { name: /администратор/i }).first().click(); await p.waitForTimeout(1500);
+await p.goto(B + "/ru/admin", { waitUntil: "networkidle" });
+const card = p.locator("div", { has: p.getByText("E2E Тестовый отель", { exact: true }) }).filter({ has: p.getByRole("button", { name: "Одобрить" }) }).last();
+await card.getByRole("button", { name: "Одобрить" }).click(); await p.waitForTimeout(500);
+await p.getByRole("button", { name: /Проверка цен/ }).first().click(); await p.waitForTimeout(300);
+ok("Модератор видит очередь проверки цен", (await p.getByRole("button", { name: "Подтвердить цены как модератор" }).count()) > 0);
+await p.goto(B + "/ru/hotels", { waitUntil: "networkidle" });
+ok("После одобрения организация в каталоге с пометкой", (await p.getByText("E2E Тестовый отель").count()) > 0 && (await p.getByText("Добавлено предпринимателем").count()) > 0);
+await p.getByRole("link", { name: "E2E Тестовый отель" }).first().click(); await p.waitForURL(/listing\?id=/, { timeout: 8000 }).catch(() => {});
+ok("Страница добавленной организации открывается", await p.getByText("E2E Тестовый отель").first().isVisible());
 } catch (e) { ok('ОШИБКА СЦЕНАРИЯ: ' + e.message.split('\n')[0], false); }
 // 8. mobile
 const m = await ctx(390, 844);
