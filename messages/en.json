@@ -640,7 +640,8 @@
     "termsText": "Prototype placeholder. Information on this site is demo data and is not a commercial offer.",
     "notFound": "Page not found",
     "notFoundText": "The page you're looking for doesn't exist.",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "photoCredits": "Photo credits ({count}) — Wikimedia Commons"
   },
   "footer": {
     "about": "About us",

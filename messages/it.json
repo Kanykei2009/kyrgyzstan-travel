@@ -640,7 +640,8 @@
     "termsText": "Testo provvisorio del prototipo. Le informazioni di questo sito sono dati demo e non costituiscono un'offerta commerciale.",
     "notFound": "Pagina non trovata",
     "notFoundText": "La pagina che cerchi non esiste.",
-    "goHome": "Torna alla home"
+    "goHome": "Torna alla home",
+    "photoCredits": "Crediti fotografici ({count}) — Wikimedia Commons"
   },
   "footer": {
     "about": "Chi siamo",

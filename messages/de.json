@@ -640,7 +640,8 @@
     "termsText": "Platzhalter des Prototyps. Die Informationen auf dieser Seite sind Demo-Daten und kein kommerzielles Angebot.",
     "notFound": "Seite nicht gefunden",
     "notFoundText": "Diese Seite existiert nicht.",
-    "goHome": "Zur Startseite"
+    "goHome": "Zur Startseite",
+    "photoCredits": "Bildnachweise ({count}) — Wikimedia Commons"
   },
   "footer": {
     "about": "Über uns",

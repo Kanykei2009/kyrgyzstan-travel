@@ -640,7 +640,8 @@
     "termsText": "原型占位文本。本网站信息均为演示数据，不构成商业要约。",
     "notFound": "页面未找到",
     "notFoundText": "您要找的页面不存在。",
-    "goHome": "返回首页"
+    "goHome": "返回首页",
+    "photoCredits": "照片来源（{count}）— Wikimedia Commons"
   },
   "footer": {
     "about": "关于我们",

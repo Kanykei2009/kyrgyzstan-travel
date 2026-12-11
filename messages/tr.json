@@ -640,7 +640,8 @@
     "termsText": "Prototip için geçici metin. Bu sitedeki bilgiler demo verilerdir ve ticari teklif niteliği taşımaz.",
     "notFound": "Sayfa bulunamadı",
     "notFoundText": "Aradığınız sayfa mevcut değil.",
-    "goHome": "Ana sayfaya dön"
+    "goHome": "Ana sayfaya dön",
+    "photoCredits": "Fotoğraf kaynakları ({count}) — Wikimedia Commons"
   },
   "footer": {
     "about": "Hakkımızda",

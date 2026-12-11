@@ -63,7 +63,7 @@ export function Navbar() {
   const u = hydrated ? user : null;
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-[1000] transition-all duration-300", overHero ? "bg-gradient-to-b from-navy/60 to-transparent" : "bg-white/90 shadow-soft backdrop-blur-lg")}>
+    <header className={cn("fixed inset-x-0 top-0 z-[1100] transition-all duration-300", overHero ? "bg-gradient-to-b from-navy/60 to-transparent" : "bg-white/90 shadow-soft backdrop-blur-lg")}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">{t("skip")}</a>
       <nav className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:h-[72px] lg:px-8" aria-label="Main">
         <Link href="/" className={cn("flex items-center gap-2 font-extrabold tracking-tight", overHero ? "text-white" : "text-navy")}>

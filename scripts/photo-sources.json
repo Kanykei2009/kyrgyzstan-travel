@@ -1,0 +1,412 @@
+[
+ {
+  "lang": "en",
+  "title": "Burana Tower",
+  "hint": "Burana Tower"
+ },
+ {
+  "lang": "en",
+  "title": "Ala Archa National Park",
+  "hint": "Ala-Archa"
+ },
+ {
+  "lang": "ru",
+  "title": "Kegeti",
+  "hint": "Kegeti gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Кегеты",
+  "hint": "Kegeti gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Issyk-Ata",
+  "hint": "Issyk-Ata"
+ },
+ {
+  "lang": "ru",
+  "title": "Иссык-Ата (курорт)",
+  "hint": "Issyk-Ata"
+ },
+ {
+  "lang": "en",
+  "title": "Konorchek Canyon",
+  "hint": "Konorchek canyons"
+ },
+ {
+  "lang": "ru",
+  "title": "Конорчек",
+  "hint": "Konorchek canyons"
+ },
+ {
+  "lang": "en",
+  "title": "Chong-Kemin National Park",
+  "hint": "Chong-Kemin"
+ },
+ {
+  "lang": "ru",
+  "title": "Чон-Кемин (национальный парк)",
+  "hint": "Chong-Kemin"
+ },
+ {
+  "lang": "en",
+  "title": "Bishkek",
+  "hint": "Bishkek"
+ },
+ {
+  "lang": "en",
+  "title": "Issyk-Kul",
+  "hint": "Lake Issyk-Kul"
+ },
+ {
+  "lang": "en",
+  "title": "Karakol",
+  "hint": "Karakol"
+ },
+ {
+  "lang": "en",
+  "title": "Jeti-Ögüz Rocks",
+  "hint": "Jeti-Oguz rocks"
+ },
+ {
+  "lang": "ru",
+  "title": "Джети-Огуз (скалы)",
+  "hint": "Jeti-Oguz rocks"
+ },
+ {
+  "lang": "en",
+  "title": "Altyn-Arashan",
+  "hint": "Altyn-Arashan"
+ },
+ {
+  "lang": "ru",
+  "title": "Алтын-Арашан",
+  "hint": "Altyn-Arashan"
+ },
+ {
+  "lang": "ru",
+  "title": "Semyonovskoye Gorge",
+  "hint": "Semenov gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Семёновское ущелье",
+  "hint": "Semenov gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Grigoryevskoye Gorge",
+  "hint": "Grigoriev gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Григорьевское ущелье",
+  "hint": "Grigoriev gorge"
+ },
+ {
+  "lang": "en",
+  "title": "Cholpon-Ata",
+  "hint": "Cholpon-Ata"
+ },
+ {
+  "lang": "ru",
+  "title": "Skazka Canyon",
+  "hint": "Skazka canyon"
+ },
+ {
+  "lang": "ru",
+  "title": "Сказка (каньон)",
+  "hint": "Skazka canyon"
+ },
+ {
+  "lang": "en",
+  "title": "Karakol Ski Base",
+  "hint": "Karakol ski base"
+ },
+ {
+  "lang": "ru",
+  "title": "Каракол (горнолыжная база)",
+  "hint": "Karakol ski base"
+ },
+ {
+  "lang": "en",
+  "title": "Barskoon",
+  "hint": "Barskoon"
+ },
+ {
+  "lang": "en",
+  "title": "Song Kol",
+  "hint": "Son-Kul"
+ },
+ {
+  "lang": "ru",
+  "title": "Сонкёль",
+  "hint": "Son-Kul"
+ },
+ {
+  "lang": "en",
+  "title": "Tash Rabat",
+  "hint": "Tash-Rabat"
+ },
+ {
+  "lang": "en",
+  "title": "Kel-Suu",
+  "hint": "Kel-Suu"
+ },
+ {
+  "lang": "ru",
+  "title": "Кёль-Суу",
+  "hint": "Kel-Suu"
+ },
+ {
+  "lang": "en",
+  "title": "Naryn",
+  "hint": "Naryn"
+ },
+ {
+  "lang": "en",
+  "title": "At-Bashy",
+  "hint": "At-Bashy"
+ },
+ {
+  "lang": "en",
+  "title": "Manas Ordo",
+  "hint": "Manas Ordo"
+ },
+ {
+  "lang": "ru",
+  "title": "Манас Ордо",
+  "hint": "Manas Ordo"
+ },
+ {
+  "lang": "en",
+  "title": "Besh-Tash National Park",
+  "hint": "Besh-Tash"
+ },
+ {
+  "lang": "ru",
+  "title": "Беш-Таш (национальный парк)",
+  "hint": "Besh-Tash"
+ },
+ {
+  "lang": "en",
+  "title": "Arslanbob",
+  "hint": "Arslanbob"
+ },
+ {
+  "lang": "en",
+  "title": "Sary-Chelek",
+  "hint": "Sary-Chelek"
+ },
+ {
+  "lang": "en",
+  "title": "Sary-Chelek Lake",
+  "hint": "Sary-Chelek"
+ },
+ {
+  "lang": "ru",
+  "title": "Сары-Челек (озеро)",
+  "hint": "Sary-Chelek"
+ },
+ {
+  "lang": "en",
+  "title": "Padysha-Ata Nature Reserve",
+  "hint": "Padysha-Ata"
+ },
+ {
+  "lang": "ru",
+  "title": "Падыша-Ата",
+  "hint": "Padysha-Ata"
+ },
+ {
+  "lang": "en",
+  "title": "Toktogul Reservoir",
+  "hint": "Toktogul Reservoir"
+ },
+ {
+  "lang": "en",
+  "title": "Kyzyl-Unkur",
+  "hint": "Kyzyl-Unkur"
+ },
+ {
+  "lang": "ru",
+  "title": "Кызыл-Ункур",
+  "hint": "Kyzyl-Unkur"
+ },
+ {
+  "lang": "en",
+  "title": "Sulayman Mountain",
+  "hint": "Sulaiman-Too"
+ },
+ {
+  "lang": "ru",
+  "title": "Сулейман-Тоо",
+  "hint": "Sulaiman-Too"
+ },
+ {
+  "lang": "en",
+  "title": "Osh",
+  "hint": "Osh"
+ },
+ {
+  "lang": "en",
+  "title": "Uzgen",
+  "hint": "Uzgen"
+ },
+ {
+  "lang": "ru",
+  "title": "Abshir-Ata",
+  "hint": "Abshir-Ata"
+ },
+ {
+  "lang": "ru",
+  "title": "Абшир-Ата",
+  "hint": "Abshir-Ata"
+ },
+ {
+  "lang": "en",
+  "title": "Lenin Peak",
+  "hint": "Lenin Peak"
+ },
+ {
+  "lang": "en",
+  "title": "Fritillaria eduardii",
+  "hint": "Aigul flower"
+ },
+ {
+  "lang": "en",
+  "title": "Sarkent National Park",
+  "hint": "Sarkent"
+ },
+ {
+  "lang": "ru",
+  "title": "Саркент",
+  "hint": "Sarkent"
+ },
+ {
+  "lang": "en",
+  "title": "Karavshin",
+  "hint": "Karavshin"
+ },
+ {
+  "lang": "ru",
+  "title": "Ала-Арча (национальный парк)",
+  "hint": "Ala-Archa gorge"
+ },
+ {
+  "lang": "ru",
+  "title": "Джеты-Огуз (скалы)",
+  "hint": "Jeti-Oguz rocks"
+ },
+ {
+  "lang": "en",
+  "title": "Talas Region",
+  "hint": "Manas Ordo"
+ },
+ {
+  "lang": "en",
+  "title": "Talas, Kyrgyzstan",
+  "hint": "Talas"
+ },
+ {
+  "lang": "en",
+  "title": "Jalal-Abad",
+  "hint": "Jalal-Abad"
+ },
+ {
+  "lang": "en",
+  "title": "Batken",
+  "hint": "Batken"
+ },
+ {
+  "lang": "en",
+  "title": "Batken Region",
+  "hint": "Batken"
+ },
+ {
+  "lang": "en",
+  "title": "Isfana",
+  "hint": "Isfana"
+ },
+ {
+  "lang": "en",
+  "title": "Kyrgyz cuisine",
+  "hint": "Tunduk Kitchen"
+ },
+ {
+  "lang": "en",
+  "title": "Samsa",
+  "hint": "Ala-Too Tea House"
+ },
+ {
+  "lang": "en",
+  "title": "Yurt",
+  "hint": "Balasagun Yurt Stay"
+ },
+ {
+  "lang": "en",
+  "title": "Tian Shan",
+  "hint": "Tian Shan Trails Co."
+ },
+ {
+  "lang": "en",
+  "title": "Ashlan-fu",
+  "hint": "Ashlan-Fu Corner"
+ },
+ {
+  "lang": "en",
+  "title": "Dungan cuisine",
+  "hint": "Dungan Family Dinner"
+ },
+ {
+  "lang": "en",
+  "title": "Shyrdak",
+  "hint": "Felt Makers' Guest House"
+ },
+ {
+  "lang": "en",
+  "title": "Kuurdak",
+  "hint": "Kumis & Kuurdak Café"
+ },
+ {
+  "lang": "en",
+  "title": "Beshbarmak",
+  "hint": "Ordo Restaurant"
+ },
+ {
+  "lang": "en",
+  "title": "Plov",
+  "hint": "Fergana Plov House"
+ },
+ {
+  "lang": "en",
+  "title": "Sary-Tash",
+  "hint": "Alay Gateway Homestay"
+ },
+ {
+  "lang": "en",
+  "title": "Kok-boru",
+  "hint": "Kok-boru"
+ },
+ {
+  "lang": "en",
+  "title": "Buzkashi",
+  "hint": "Kok-boru"
+ },
+ {
+  "lang": "en",
+  "title": "Epic of Manas",
+  "hint": "Manas"
+ },
+ {
+  "lang": "en",
+  "title": "World Nomad Games",
+  "hint": "Festival"
+ },
+ {
+  "lang": "en",
+  "title": "Kyrgyzstan",
+  "hint": "Tian Shan"
+ }
+]

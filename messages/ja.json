@@ -640,7 +640,8 @@
     "termsText": "プロトタイプ用の仮テキストです。本サイトの情報はデモデータであり、商業的な申し込みではありません。",
     "notFound": "ページが見つかりません",
     "notFoundText": "お探しのページは存在しません。",
-    "goHome": "ホームへ戻る"
+    "goHome": "ホームへ戻る",
+    "photoCredits": "写真のクレジット（{count}）— Wikimedia Commons"
   },
   "footer": {
     "about": "私たちについて",

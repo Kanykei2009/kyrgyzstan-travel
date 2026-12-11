@@ -14,6 +14,7 @@ import { ltx } from "@/lib/i18n/content";
 import { aggregateStatus } from "@/lib/prices/verification";
 import { formatKGS } from "@/lib/utils";
 import { hasCoords } from "@/lib/business/public-listings";
+import { Tilt3D } from "@/components/common/tilt-3d";
 
 export function BusinessCard({ b, layout = "grid" }: { b: Business; layout?: "grid" | "row" }) {
   const locale = useLocale();
@@ -23,7 +24,8 @@ export function BusinessCard({ b, layout = "grid" }: { b: Business; layout?: "gr
   const user = b.source === "user";
   const href = user ? `/listing?id=${b.id}` : `/places/${b.id}`;
   return (
-    <article className={`group flex h-full overflow-hidden rounded-[var(--radius-xl2)] bg-white shadow-soft ring-1 ring-navy/5 transition-all hover:-translate-y-1 hover:shadow-lift ${layout === "row" ? "flex-col sm:flex-row" : "flex-col"}`}>
+    <Tilt3D className="rounded-[var(--radius-xl2)]" max={layout === "row" ? 4 : 7}>
+    <article className={`group flex h-full overflow-hidden rounded-[var(--radius-xl2)] bg-white shadow-soft ring-1 ring-navy/5 transition-shadow hover:shadow-lift ${layout === "row" ? "flex-col sm:flex-row" : "flex-col"}`}>
       <Link href={href} className={`relative block ${layout === "row" ? "sm:w-64 sm:shrink-0" : ""}`}>
         {b.customPhoto
           // eslint-disable-next-line @next/next/no-img-element
@@ -56,5 +58,6 @@ export function BusinessCard({ b, layout = "grid" }: { b: Business; layout?: "gr
         </div>
       </div>
     </article>
+    </Tilt3D>
   );
 }

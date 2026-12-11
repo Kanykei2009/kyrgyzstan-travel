@@ -38,9 +38,9 @@ export function PlaceImage({ photo, accent, className, width = 960, priority, sh
           onLoad={() => setLoaded(true)} onError={() => setBroken(true)}
           className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-700", loaded ? "opacity-100" : "opacity-0")} />
       )}
-      {(showCredit || illustrative) && p && loaded && (
+      {(showCredit || illustrative || p?.author) && p && loaded && (
         <a href={p.page} target="_blank" rel="noreferrer" className="absolute bottom-1.5 end-1.5 z-10 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90 hover:bg-black/60">
-          {illustrative ? `${t("illustrative")} · ` : ""}{t("photoFrom")}
+          {illustrative ? `${t("illustrative")} · ` : ""}{p.author ? `© ${p.author.slice(0, 40)} · ${p.license}` : t("photoFrom")}
         </a>
       )}
     </div>

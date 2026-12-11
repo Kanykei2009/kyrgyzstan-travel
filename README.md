@@ -36,6 +36,7 @@ npm run build && npm start
 | `npm run lint` | ESLint |
 | `npm run i18n:check` | покрытие переводов по языкам + проверка плейсхолдеров |
 | `npm run build-geojson` | пересобрать границы областей из geoBoundaries |
+| `npm run photos` | скачать настоящие фото мест с Wikimedia Commons в `public/photos` (нужен интернет) |
 
 Быстрый вход без регистрации: страница **/en/login** → кнопки «Quick demo: tourist / entrepreneur / administrator».
 
@@ -134,6 +135,18 @@ psql -v ON_ERROR_STOP=1 -f supabase/tests/auth_stub.sql -f supabase/migrations/0
 
 `.github/workflows/ci.yml` на каждый pull request и push в main: TypeScript, ESLint, покрытие переводов, unit-тесты,
 production-сборка и проверки RLS на PostgreSQL 16. `.github/workflows/pages.yml` публикует демо на GitHub Pages.
+
+## Фото мест и 3D
+
+- `npm run photos` скачивает для каждого места свободно лицензированное фото с Wikimedia Commons: сначала
+  «изображение» из Wikidata (его выбирают редакторы для этого места), затем главное фото статьи, затем поиск
+  по Commons. Карты, флаги, гербы и рисунки отбрасываются. Файлы кладутся в `public/photos`, автор и лицензия —
+  в `src/data/photo-manifest.json`; подпись показывается на фото, полный список — на странице «О Кыргызстане».
+  Неподходящее фото можно заменить в `scripts/photo-overrides.json` (`"en:Song Kol": "File:Имя.jpg"`).
+  Если фото места не скачано, сайт пробует загрузить его из Википедии в браузере, а затем показывает заглушку.
+- 3D: карточки мест, областей и заведений наклоняются за курсором с бликом, текст «парит» над карточкой;
+  обложки страниц мест собраны из слоёв (фото, хребет, текст), которые смещаются с разной скоростью при прокрутке
+  и движении мыши. На телефонах и при «уменьшить движение» эффекты отключены.
 
 ## Источники данных и лицензии
 

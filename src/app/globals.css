@@ -42,3 +42,10 @@ html[lang="zh"] h1, html[lang="ja"] h1, html[lang="ko"] h1, html[lang="zh"] h2, 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 3D cards (Tilt3D): the scene gives perspective, layers marked depth-* float above the card. */
+.tilt-scene { perspective: 1000px; }
+.tilt-card { transform-style: preserve-3d; will-change: transform; }
+.depth-1 { transform: translateZ(24px); }
+.depth-2 { transform: translateZ(48px); }
+@media (prefers-reduced-motion: reduce) { .depth-1, .depth-2 { transform: none; } }

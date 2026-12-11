@@ -1,22 +1,20 @@
 import type { ReactNode } from "react";
 import type { PhotoRef } from "@/types";
-import { PlaceImage } from "./place-image";
+import { ParallaxCover } from "./parallax-cover";
 import { Container } from "@/components/ui/primitives";
 
 /** Top-of-page header that leaves room for the fixed navbar. With a photo it becomes a cover. */
 export function PageHeader({ title, subtitle, eyebrow, photo, accent, children }: { title: string; subtitle?: string; eyebrow?: ReactNode; photo?: PhotoRef; accent?: string; children?: ReactNode }) {
   if (photo) {
     return (
-      <header className="relative isolate flex min-h-[62vh] items-end overflow-hidden bg-navy pt-24 text-white">
-        <PlaceImage photo={photo} accent={accent} className="absolute inset-0 -z-10" width={1920} priority showCredit />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/45 to-navy/20" />
+      <ParallaxCover photo={photo} accent={accent}>
         <Container className="pb-12">
           {eyebrow}
           <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-6xl">{title}</h1>
           {subtitle && <p className="mt-4 max-w-2xl text-lg text-white/85">{subtitle}</p>}
           {children}
         </Container>
-      </header>
+      </ParallaxCover>
     );
   }
   return (

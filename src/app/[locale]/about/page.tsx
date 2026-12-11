@@ -1,3 +1,4 @@
+import photoManifest from "@/data/photo-manifest.json";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Coins, Clock, Plane, Languages } from "lucide-react";
 import { PageHeader } from "@/components/common/page-header";
@@ -16,6 +17,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
+  const credits = [...new Map(Object.values(photoManifest as Record<string, { file: string; src: string; page: string; author: string; license: string }>).map((c) => [c.src, c])).values()];
   const facts = [{ i: Coins, x: t("pages.currency") }, { i: Clock, x: t("pages.timezone") }, { i: Plane, x: t("pages.visa") }, { i: Languages, x: "ky · ru" }];
   return (
     <>
@@ -36,6 +38,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </Card>
       </Container>
       <Container><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{regions.map((r, i) => <RegionCard key={r.slug} r={r} index={i} />)}</div></Container>
+      {credits.length > 0 && (
+        <Container className="py-12">
+          <details id="photo-credits" className="rounded-2xl bg-white p-5 text-sm shadow-soft ring-1 ring-navy/5">
+            <summary className="cursor-pointer font-extrabold">{t("pages.photoCredits", { count: credits.length })}</summary>
+            <ul className="mt-3 grid gap-1.5 text-xs text-navy/70 sm:grid-cols-2">
+              {credits.map((c) => <li key={c.src}><a href={c.page} target="_blank" rel="noreferrer" className="underline decoration-navy/20 hover:text-turquoise-dark">{c.file.replace(/^File:/, "")}</a> · {c.author} · {c.license}</li>)}
+            </ul>
+          </details>
+        </Container>
+      )}
     </>
   );
 }

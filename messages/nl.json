@@ -640,7 +640,8 @@
     "termsText": "Tijdelijke tekst van het prototype. De informatie op deze site is demodata en geen commercieel aanbod.",
     "notFound": "Pagina niet gevonden",
     "notFoundText": "De pagina die je zoekt bestaat niet.",
-    "goHome": "Naar de startpagina"
+    "goHome": "Naar de startpagina",
+    "photoCredits": "Fotoverantwoording ({count}) — Wikimedia Commons"
   },
   "footer": {
     "about": "Over ons",
